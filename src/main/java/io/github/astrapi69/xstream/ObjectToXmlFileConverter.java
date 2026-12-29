@@ -37,6 +37,13 @@ public class ObjectToXmlFileConverter implements ObjectToXmlFile
 {
 
 	/**
+	 * Instantiates a new {@link ObjectToXmlFileConverter} object
+	 */
+	public ObjectToXmlFileConverter()
+	{
+	}
+
+	/**
 	 * Converts the given object to a xml string
 	 *
 	 * @param <T>

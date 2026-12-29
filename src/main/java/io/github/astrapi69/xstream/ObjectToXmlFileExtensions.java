@@ -41,6 +41,13 @@ public class ObjectToXmlFileExtensions
 {
 
 	/**
+	 * Instantiates a new {@link ObjectToXmlFileExtensions} object
+	 */
+	public ObjectToXmlFileExtensions()
+	{
+	}
+
+	/**
 	 * Converts the given object to a xml string and write it to the given file object
 	 *
 	 * @param <T>

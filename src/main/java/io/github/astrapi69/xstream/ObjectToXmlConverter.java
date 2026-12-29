@@ -35,6 +35,13 @@ public class ObjectToXmlConverter implements ObjectToXml
 {
 
 	/**
+	 * Instantiates a new {@link ObjectToXmlConverter} object
+	 */
+	public ObjectToXmlConverter()
+	{
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	@Override
