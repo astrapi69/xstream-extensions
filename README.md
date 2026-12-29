@@ -86,6 +86,28 @@ Than you can add the dependency to your dependencies:
             ...
         </dependencies>
 
+## Running on JDK 25
+
+xstream-extensions 2.0 needs JDK 25 or later; 1.1 ran on JDK 11 and later.
+
+XStream reads and writes a type it has no converter for by reflection, and since version 16 the JDK refuses that for
+its own classes. Measured with XStream 1.4.21 on JDK 25, without any flag:
+
+| type | write | read |
+|---|---|---|
+| `ArrayList`, `HashSet`, `LinkedHashMap`, `Collections.singletonList`, `BitSet`, `Optional`, `BigDecimal`, `UUID`, `java.time` | yes | yes |
+| `TreeMap`, `TreeSet` | yes | no |
+| `Collections.emptyList()`, `emptySet()`, `emptyMap()`, `unmodifiableList(...)`, `List.of(...)`, `Set.of(...)`, `Map.of(...)`, `Arrays.asList(...)`, `EnumMap` | no | no |
+
+Lombok's `@Singular` fills a field nobody set with one of the empty ones. An application whose objects hold such a
+value either copies it into an `ArrayList`, a `HashSet` or a `LinkedHashMap` first, or starts with
+
+```
+--add-opens java.base/java.util=ALL-UNNAMED
+```
+
+With that flag every type of the table is written and read. This library's own tests run with it.
+
 ## Support this project
 
 If xstream-extensions is useful to you, a star on [GitHub](https://github.com/astrapi69/xstream-extensions) helps others find it.
