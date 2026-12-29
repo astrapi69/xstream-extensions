@@ -24,6 +24,11 @@ CHANGED:
 
 - a missing or broken javadoc comment fails the build, and the published javadoc is in English whatever the locale of the
   building machine is
+- the jars depend on the commit alone: the manifest names no build time, no operating system and no JDK patch level any
+  more, only the JDK release as Build-Jdk-Spec
+- the local Maven repository is asked only with -PuseMavenLocal
+- an upload to the Central Portal leaves only from GitHub Actions, a release only from its RELEASE-* tag, and a signing key
+  without its passphrase, or the reverse, stops it
 - update gradle to new version 9.9.4
 - update of dependency lombok to new patch version 1.18.48
 - update of gradle plugin dependency io.freefair.gradle:lombok-plugin to new major version 9.8.3
