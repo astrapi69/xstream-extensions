@@ -36,6 +36,13 @@ public class XmlFileToObjectConverter implements XmlFileToGenericObject
 {
 
 	/**
+	 * Instantiates a new {@link XmlFileToObjectConverter} object
+	 */
+	public XmlFileToObjectConverter()
+	{
+	}
+
+	/**
 	 * {@inheritDoc}
 	 */
 	@Override

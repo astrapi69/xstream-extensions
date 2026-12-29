@@ -8,17 +8,22 @@ task sourcesJar(type: Jar) {
 task javadocJar(type: Jar) {
     from javadoc
     archiveClassifier.set("javadoc")
-    javadoc {
-        failOnError = false
-    }
 }
 
 javadoc {
-    failOnError = false
-    if (JavaVersion.current().isJava9Compatible()) {
-        options.addBooleanOption("html5", true)
-    }
+    // An error and a warning both break the build instead of ending up in the published -javadoc.jar
+    // (the family's -Werror, astrapi69/silly-strings#65)
+    failOnError = true
+    options.addBooleanOption("Werror", true)
+    // The HTML takes its interface language from the JVM's default locale, so the same commit gives
+    // another -javadoc.jar on a German machine (astrapi69/silly-strings#14). -locale alone is not
+    // enough, so the tool JVM's own locale is pinned as well
+    options.locale = "en"
+    options.jFlags("-Duser.language=en", "-Duser.country=US")
+    options.addBooleanOption("html5", true)
 }
+
+check.dependsOn javadoc
 
 publishing {
     publications {

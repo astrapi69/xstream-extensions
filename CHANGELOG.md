@@ -22,6 +22,8 @@ ADDED:
 
 CHANGED:
 
+- a missing or broken javadoc comment fails the build, and the published javadoc is in English whatever the locale of the
+  building machine is
 - update gradle to new version 9.9.4
 - update of dependency lombok to new patch version 1.18.48
 - update of gradle plugin dependency io.freefair.gradle:lombok-plugin to new major version 9.8.3

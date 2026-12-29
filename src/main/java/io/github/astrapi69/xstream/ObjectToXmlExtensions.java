@@ -37,6 +37,13 @@ public class ObjectToXmlExtensions
 {
 
 	/**
+	 * Instantiates a new {@link ObjectToXmlExtensions} object
+	 */
+	public ObjectToXmlExtensions()
+	{
+	}
+
+	/**
 	 * Creates from the given Object an xml string.
 	 *
 	 * @param <T>
