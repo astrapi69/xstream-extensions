@@ -24,6 +24,10 @@ ADDED:
 
 FIXED:
 
+- writing an object to a file that cannot be written completely, for instance because the disk is full, is an exception
+  now; the methods returned as if the file had been written
+- reading a file that is not in the given charset, UTF-8 if none is given, is an exception now; the object had the
+  replacement character U+FFFD where a character could not be read
 - XStream and xml-api, both part of the public API, reach a consumer's compile class path: an application that declares
   only xstream-extensions compiles now, and no longer has to declare them itself (#6)
 
@@ -36,6 +40,8 @@ CHANGED:
 - the local Maven repository is asked only with -PuseMavenLocal
 - an upload to the Central Portal leaves only from GitHub Actions, a release only from its RELEASE-* tag, and a signing key
   without its passphrase, or the reverse, stops it
+- update of dependency file-worker to new major version 21.1
+- update of dependency throwable to new major version 3
 - update gradle to new version 9.9.4
 - update of dependency lombok to new patch version 1.18.48
 - update of gradle plugin dependency io.freefair.gradle:lombok-plugin to new major version 9.8.3
