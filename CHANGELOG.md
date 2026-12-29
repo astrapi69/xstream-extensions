@@ -11,6 +11,8 @@ BREAKING CHANGES:
 
 ADDED:
 
+- the build compares the public API with the last release on Maven Central, by japicmp, and refuses a break within the
+  same major version
 - releases go to Maven Central through the Central Portal, as in the rest of the family: the
   `com.gradleup.nmcp` plugin uploads, the maintainer releases each deployment in the Portal, and a
   `RELEASE-*` tag runs the new `publish.yml`. The OSSRH staging endpoint this project published to
