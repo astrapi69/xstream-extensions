@@ -187,7 +187,7 @@ public class ObjectToXmlExtensionsTest
 		assertNotNull(actual);
 		assertEquals(expected, actual);
 
-		List<Person> personList2 = XmlToObjectExtensions.toObject(actual);
+		List<Person> personList2 = XmlToObjectExtensions.toObject(actual, Person.class);
 		assertEquals(personList2, personList);
 	}
 

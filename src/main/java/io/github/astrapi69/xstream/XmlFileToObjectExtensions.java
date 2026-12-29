@@ -27,6 +27,7 @@ package io.github.astrapi69.xstream;
 import com.thoughtworks.xstream.XStream;
 import io.github.astrapi69.file.read.ReadFileExtensions;
 import io.github.astrapi69.throwable.RuntimeExceptionDecorator;
+import io.github.astrapi69.xstream.factory.XStreamFactory;
 
 import java.io.File;
 import java.nio.charset.Charset;
@@ -45,7 +46,8 @@ public final class XmlFileToObjectExtensions
 	}
 
 	/**
-	 * Creates from the given xml string an java object.
+	 * Creates from the given xml file a java object. Only XStream's own standard types are built,
+	 * the types of an application are given to {@link #toObject(File, Class...)}
 	 *
 	 * @param <T>
 	 *            the generic type of the return type
@@ -55,14 +57,29 @@ public final class XmlFileToObjectExtensions
 	 */
 	public static <T> T toObject(final File xmlFile)
 	{
-		Objects.requireNonNull(xmlFile);
-		return XmlToObjectExtensions.toObject(null,
-			RuntimeExceptionDecorator.decorate(() -> ReadFileExtensions.fromFile(xmlFile)));
+		return toObject(XStreamFactory.newXStream(), xmlFile);
+	}
+
+	/**
+	 * Creates from the given xml file a java object of the given types
+	 *
+	 * @param <T>
+	 *            the generic type of the return type
+	 * @param xmlFile
+	 *            the xml file
+	 * @param allowedTypes
+	 *            the types that may be built besides XStream's own standard types
+	 * @return the created object from the given xml file
+	 */
+	public static <T> T toObject(final File xmlFile, final Class<?>... allowedTypes)
+	{
+		return toObject(XStreamFactory.newXStream(allowedTypes), xmlFile);
 	}
 
 	/**
 	 * Creates from the given xml file a java object. The given map hold the aliases. For more
-	 * information with aliasing see documation of xstream.
+	 * information with aliasing see documation of xstream. Only XStream's own standard types are
+	 * built, the types of an application are given to {@link #toObject(File, Map, Class...)}
 	 *
 	 * @param <T>
 	 *            the generic type of the return type
@@ -74,10 +91,27 @@ public final class XmlFileToObjectExtensions
 	 */
 	public static <T> T toObject(final File xmlFile, final Map<String, Class<?>> aliases)
 	{
-		Objects.requireNonNull(xmlFile);
-		return XmlToObjectExtensions.toObject(null,
-			RuntimeExceptionDecorator.decorate(() -> ReadFileExtensions.fromFile(xmlFile)),
-			aliases);
+		return toObject(XStreamFactory.newXStream(), xmlFile, aliases);
+	}
+
+	/**
+	 * Creates from the given xml file a java object of the given types. The given map hold the
+	 * aliases. For more information with aliasing see documentation of xstream.
+	 *
+	 * @param <T>
+	 *            the generic type of the return type
+	 * @param xmlFile
+	 *            the xml file
+	 * @param aliases
+	 *            the aliases. An alias is a name for a type and allows no type
+	 * @param allowedTypes
+	 *            the types that may be built besides XStream's own standard types
+	 * @return the created object from the given xml file
+	 */
+	public static <T> T toObject(final File xmlFile, final Map<String, Class<?>> aliases,
+		final Class<?>... allowedTypes)
+	{
+		return toObject(XStreamFactory.newXStream(allowedTypes), xmlFile, aliases);
 	}
 
 	/**
@@ -86,7 +120,7 @@ public final class XmlFileToObjectExtensions
 	 * @param <T>
 	 *            the generic type of the return type
 	 * @param xstream
-	 *            the xstream object.
+	 *            the xstream object. Its caller decides which types it may build
 	 * @param xmlFile
 	 *            the xml file
 	 * @return the created object from the given xml file
@@ -105,7 +139,7 @@ public final class XmlFileToObjectExtensions
 	 * @param <T>
 	 *            the generic type of the return type
 	 * @param xstream
-	 *            the xstream object.
+	 *            the xstream object. Its caller decides which types it may build
 	 * @param xmlFile
 	 *            the xml file
 	 * @param aliases
@@ -128,7 +162,7 @@ public final class XmlFileToObjectExtensions
 	 * @param <T>
 	 *            the generic type of the return type
 	 * @param xstream
-	 *            the xstream object.
+	 *            the xstream object. Its caller decides which types it may build
 	 * @param xmlFile
 	 *            the xml file
 	 * @param charsetName

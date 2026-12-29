@@ -43,7 +43,7 @@ public class XmlToObjectExtensionsTest
 {
 
 	/**
-	 * Test method for {@link XmlToObjectExtensions#toObject(String)}
+	 * Test method for {@link XmlToObjectExtensions#toObject(String, Class...)}
 	 */
 	@Test
 	void toObject()
@@ -66,13 +66,13 @@ public class XmlToObjectExtensionsTest
 			+ "  <subOrdinates class=\"empty-set\"/>\n"
 			+ "</io.github.astrapi69.test.object.Employee>\n";
 
-		actual = XmlToObjectExtensions.toObject(xmlString);
+		actual = XmlToObjectExtensions.toObject(xmlString, Employee.class);
 		assertNotNull(actual);
 		assertEquals(expected, actual);
 	}
 
 	/**
-	 * Test method for {@link XmlToObjectExtensions#toObject(String, Map)}
+	 * Test method for {@link XmlToObjectExtensions#toObject(String, Map, Class...)}
 	 */
 	@Test
 	void toObjectStringMap()
@@ -97,7 +97,7 @@ public class XmlToObjectExtensionsTest
 			+ "    <nickname/>\n" + "  </person>\n" + "  <subOrdinates class=\"empty-set\"/>\n"
 			+ "</Employee>\n";
 
-		actual = XmlToObjectExtensions.toObject(xmlString, aliases);
+		actual = XmlToObjectExtensions.toObject(xmlString, aliases, Employee.class);
 		assertNotNull(actual);
 		assertEquals(expected, actual);
 	}

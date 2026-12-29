@@ -41,7 +41,9 @@ public final class XmlToJsonExtensions
 	}
 
 	/**
-	 * Creates from the given xml string a json string.
+	 * Creates from the given xml string a json string. The xml is read into an object first, and
+	 * only XStream's own standard types are built; the types of an application are given to
+	 * {@link #toJson(String, Class...)}
 	 *
 	 * @param xmlString
 	 *            the xml as string object
@@ -49,21 +51,54 @@ public final class XmlToJsonExtensions
 	 */
 	public static String toJson(final String xmlString)
 	{
-		return toJson(xmlString, null);
+		return toJson(xmlString, new Class<?>[0]);
 	}
 
 	/**
-	 * Creates from the given xml string a json string.
+	 * Creates from the given xml string with objects of the given types a json string.
+	 *
+	 * @param xmlString
+	 *            the xml as string object
+	 * @param allowedTypes
+	 *            the types that may be built besides XStream's own standard types
+	 * @return the json string.
+	 */
+	public static String toJson(final String xmlString, final Class<?>... allowedTypes)
+	{
+		return toJson(xmlString, null, allowedTypes);
+	}
+
+	/**
+	 * Creates from the given xml string a json string. The xml is read into an object first, and
+	 * only XStream's own standard types are built; the types of an application are given to
+	 * {@link #toJson(String, Map, Class...)}
 	 *
 	 * @param xmlString
 	 *            the xml as string object
 	 * @param aliases
-	 *            the aliases
+	 *            the aliases for the json string, or null for none
 	 * @return the json string.
 	 */
 	public static String toJson(final String xmlString, final Map<String, Class<?>> aliases)
 	{
-		final Object object = XmlToObjectExtensions.toObject(xmlString);
+		return toJson(xmlString, aliases, new Class<?>[0]);
+	}
+
+	/**
+	 * Creates from the given xml string with objects of the given types a json string.
+	 *
+	 * @param xmlString
+	 *            the xml as string object
+	 * @param aliases
+	 *            the aliases for the json string, or null for none
+	 * @param allowedTypes
+	 *            the types that may be built besides XStream's own standard types
+	 * @return the json string.
+	 */
+	public static String toJson(final String xmlString, final Map<String, Class<?>> aliases,
+		final Class<?>... allowedTypes)
+	{
+		final Object object = XmlToObjectExtensions.toObject(xmlString, allowedTypes);
 		final XStream xstream = new XStream(new JettisonMappedXmlDriver());
 		if (aliases != null)
 		{

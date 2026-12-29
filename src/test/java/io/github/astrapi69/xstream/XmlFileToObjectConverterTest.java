@@ -61,11 +61,27 @@ public class XmlFileToObjectConverterTest
 
 		xmlFile = PathFinder.getRelativePath(PathFinder.getSrcTestResourcesDir(), "newtest.xml");
 
-		XmlFileToObjectConverter converter = new XmlFileToObjectConverter();
+		XmlFileToObjectConverter converter = new XmlFileToObjectConverter(Employee.class);
 		actual = converter.toObject(xmlFile);
 		assertNotNull(actual);
 		expected = employee;
 		assertEquals(expected, actual);
+	}
+
+	/**
+	 * Test method for {@link XmlFileToObjectConverter#XmlFileToObjectConverter(Class...)}
+	 */
+	@Test
+	public void theTypesStayTheOnesOfTheConstructor()
+	{
+		Class<?>[] allowedTypes = { Employee.class };
+		XmlFileToObjectConverter converter = new XmlFileToObjectConverter(allowedTypes);
+
+		allowedTypes[0] = Person.class;
+
+		Employee actual = converter.toObject(
+			PathFinder.getRelativePath(PathFinder.getSrcTestResourcesDir(), "newtest.xml"));
+		assertEquals("23", actual.getId());
 	}
 
 	/**

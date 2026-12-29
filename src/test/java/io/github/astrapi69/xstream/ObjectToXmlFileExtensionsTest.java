@@ -75,7 +75,7 @@ public class ObjectToXmlFileExtensionsTest
 
 		xmlFile = PathFinder.getRelativePath(PathFinder.getSrcTestResourcesDir(), "employee.xml");
 		ObjectToXmlFileExtensions.toXml(employee, xmlFile);
-		actual = XmlFileToObjectExtensions.toObject(xmlFile);
+		actual = XmlFileToObjectExtensions.toObject(xmlFile, Employee.class);
 		assertNotNull(actual);
 		expected = employee;
 		assertEquals(actual, expected);
@@ -112,7 +112,7 @@ public class ObjectToXmlFileExtensionsTest
 
 		xmlFile = PathFinder.getRelativePath(PathFinder.getSrcTestResourcesDir(), "employee.xml");
 		ObjectToXmlFileExtensions.toXml(employee, aliases, xmlFile);
-		actual = XmlFileToObjectExtensions.toObject(xmlFile, aliases);
+		actual = XmlFileToObjectExtensions.toObject(xmlFile, aliases, Employee.class);
 		assertNotNull(actual);
 		expected = employee;
 		assertEquals(actual, expected);
@@ -167,7 +167,7 @@ public class ObjectToXmlFileExtensionsTest
 		aliases.put(lqSimpleName, AccessRight.class);
 		xmlFile = PathFinder.getRelativePath(PathFinder.getSrcTestResourcesDir(), "roles.xml");
 		ObjectToXmlFileExtensions.toXml(roles, aliases, xmlFile);
-		actual = XmlFileToObjectExtensions.toObject(xmlFile, aliases);
+		actual = XmlFileToObjectExtensions.toObject(xmlFile, aliases, Roles.class);
 		assertNotNull(actual);
 		expected = roles;
 		assertEquals(actual, expected);
@@ -194,7 +194,7 @@ public class ObjectToXmlFileExtensionsTest
 		xmlFile = PathFinder.getRelativePath(PathFinder.getSrcTestResourcesDir(), "employee.xml");
 		ObjectToXmlFileExtensions.toXml(new XStream(), employee, xmlFile);
 
-		actual = XmlFileToObjectExtensions.toObject(xmlFile);
+		actual = XmlFileToObjectExtensions.toObject(xmlFile, Employee.class);
 		assertNotNull(actual);
 		expected = employee;
 		assertEquals(actual, expected);
@@ -225,7 +225,7 @@ public class ObjectToXmlFileExtensionsTest
 		xmlFile = PathFinder.getRelativePath(PathFinder.getSrcTestResourcesDir(), "employees.xml");
 		ObjectToXmlFileExtensions.toXml(personList, xmlFile);
 
-		actual = XmlFileToObjectExtensions.toObject(xmlFile);
+		actual = XmlFileToObjectExtensions.toObject(xmlFile, Person.class);
 		assertNotNull(actual);
 		expected = personList;
 		assertEquals(actual, expected);
@@ -263,7 +263,7 @@ public class ObjectToXmlFileExtensionsTest
 		xmlFile = PathFinder.getRelativePath(PathFinder.getSrcTestResourcesDir(), "employee.xml");
 		ObjectToXmlFileExtensions.toXml(new XStream(), employee, aliases, xmlFile);
 
-		actual = XmlFileToObjectExtensions.toObject(xmlFile, aliases);
+		actual = XmlFileToObjectExtensions.toObject(xmlFile, aliases, Employee.class);
 		assertNotNull(actual);
 		expected = employee;
 		assertEquals(actual, expected);
@@ -321,7 +321,7 @@ public class ObjectToXmlFileExtensionsTest
 		aliases.put(lqSimpleName, AccessRight.class);
 
 		ObjectToXmlFileExtensions.toXml(new XStream(), roles, aliases, xmlFile);
-		actual = XmlFileToObjectExtensions.toObject(xmlFile, aliases);
+		actual = XmlFileToObjectExtensions.toObject(xmlFile, aliases, Roles.class);
 		assertNotNull(actual);
 		expected = roles;
 		assertEquals(actual, expected);
