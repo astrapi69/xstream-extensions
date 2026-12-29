@@ -46,6 +46,7 @@ jobs:
           path: |
             build/test-results
             build/reports/tests
+            build/reports/japicmp
           retention-days: 14
       - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
