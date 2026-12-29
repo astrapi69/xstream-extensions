@@ -25,12 +25,13 @@
 package io.github.astrapi69.xstream;
 
 import com.thoughtworks.xstream.XStream;
-import io.github.astrapi69.file.write.WriteFileExtensions;
+import io.github.astrapi69.file.write.StoreFileExtensions;
 import io.github.astrapi69.throwable.RuntimeExceptionDecorator;
 import io.github.astrapi69.xstream.factory.XStreamFactory;
 import lombok.NonNull;
 
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 /**
@@ -98,8 +99,9 @@ public class ObjectToXmlFileExtensions
 	public static <T> void toXml(final XStream xstream, final @NonNull T objectToXML,
 		final Map<String, Class<?>> aliases, final @NonNull File file)
 	{
-		RuntimeExceptionDecorator.decorate(() -> WriteFileExtensions.string2File(file,
-			XStreamFactory.initializeXStream(xstream, aliases).toXML(objectToXML), "UTF-8"));
+		RuntimeExceptionDecorator.decorate(() -> StoreFileExtensions.toFile(file,
+			XStreamFactory.initializeXStream(xstream, aliases).toXML(objectToXML),
+			StandardCharsets.UTF_8));
 	}
 
 	/**

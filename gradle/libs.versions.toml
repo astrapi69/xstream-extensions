@@ -1,5 +1,5 @@
 [versions]
-file-worker-version = "11.6"
+file-worker-version = "21.1"
 gradle-plugin-lombok-version = "9.8.3"
 gradle-plugin-nmcp-version = "1.6.2"
 gradle-plugin-spotless-version = "8.12.0"
@@ -14,7 +14,7 @@ mockito-core-version = "5.12.0"
 silly-bean-version = "2"
 silly-collection-version = "21"
 test-object-version = "7.2"
-throwable-version = "2.3"
+throwable-version = "3"
 xml-api-version = "1.4"
 xstream-version = "1.4.21"
 
