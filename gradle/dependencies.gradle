@@ -1,8 +1,9 @@
 dependencies {
+    // part of the public API: the overloads that take an XStream, the interfaces the converters implement (#6)
+    api libs.xstream
+    api libs.xml.api
     compileOnly libs.lombok
-    implementation libs.xstream
     implementation libs.jettison
-    implementation libs.xml.api
     implementation libs.file.worker
     implementation libs.throwable
     testImplementation libs.silly.collection

@@ -22,6 +22,11 @@ ADDED:
 - new libs.versions.toml file for new automatic catalog versions update
 - new test dependency mockito-core
 
+FIXED:
+
+- XStream and xml-api, both part of the public API, reach a consumer's compile class path: an application that declares
+  only xstream-extensions compiles now, and no longer has to declare them itself (#6)
+
 CHANGED:
 
 - a missing or broken javadoc comment fails the build, and the published javadoc is in English whatever the locale of the
