@@ -47,7 +47,7 @@ public class XmlFileToObjectExtensionsTest
 {
 
 	/**
-	 * Test method for {@link XmlFileToObjectExtensions#toObject(File)}
+	 * Test method for {@link XmlFileToObjectExtensions#toObject(File, Class...)}
 	 */
 	@Test
 	void toObjectFile()
@@ -64,7 +64,7 @@ public class XmlFileToObjectExtensionsTest
 		employee = Employee.builder().id("23").person(person).build();
 
 		xmlFile = PathFinder.getRelativePath(PathFinder.getSrcTestResourcesDir(), "newtest.xml");
-		actual = XmlFileToObjectExtensions.toObject(xmlFile);
+		actual = XmlFileToObjectExtensions.toObject(xmlFile, Employee.class);
 		assertNotNull(actual);
 		expected = employee;
 		assertEquals(expected, actual);
@@ -88,14 +88,15 @@ public class XmlFileToObjectExtensionsTest
 		employee = Employee.builder().id("23").person(person).build();
 
 		xmlFile = PathFinder.getRelativePath(PathFinder.getSrcTestResourcesDir(), "newtest.xml");
-		actual = XmlFileToObjectExtensions.toObject(XStreamFactory.newXStream(), xmlFile);
+		actual = XmlFileToObjectExtensions.toObject(XStreamFactory.newXStream(Employee.class),
+			xmlFile);
 		assertNotNull(actual);
 		expected = employee;
 		assertEquals(expected, actual);
 	}
 
 	/**
-	 * Test method for {@link XmlFileToObjectExtensions#toObject(File, Map)}
+	 * Test method for {@link XmlFileToObjectExtensions#toObject(File, Map, Class...)}
 	 */
 	@Test
 	void toObjectFileMap()
@@ -117,7 +118,7 @@ public class XmlFileToObjectExtensionsTest
 		aliases = new HashMap<>();
 		aliases.put("employee", Employee.class);
 		aliases.put("person", Person.class);
-		actual = XmlFileToObjectExtensions.toObject(xmlFile, aliases);
+		actual = XmlFileToObjectExtensions.toObject(xmlFile, aliases, Employee.class);
 		assertNotNull(actual);
 		expected = employee;
 		assertEquals(expected, actual);
@@ -146,7 +147,8 @@ public class XmlFileToObjectExtensionsTest
 		aliases = new HashMap<>();
 		aliases.put("employee", Employee.class);
 		aliases.put("person", Person.class);
-		actual = XmlFileToObjectExtensions.toObject(XStreamFactory.newXStream(), xmlFile, aliases);
+		actual = XmlFileToObjectExtensions.toObject(XStreamFactory.newXStream(Employee.class),
+			xmlFile, aliases);
 		assertNotNull(actual);
 		expected = employee;
 		assertEquals(expected, actual);
@@ -175,8 +177,8 @@ public class XmlFileToObjectExtensionsTest
 		aliases = new HashMap<>();
 		aliases.put("employee", Employee.class);
 		aliases.put("person", Person.class);
-		actual = XmlFileToObjectExtensions.toObject(XStreamFactory.newXStream(), xmlFile, "UTF-8",
-			aliases);
+		actual = XmlFileToObjectExtensions.toObject(XStreamFactory.newXStream(Employee.class),
+			xmlFile, "UTF-8", aliases);
 		assertNotNull(actual);
 		expected = employee;
 		assertEquals(expected, actual);

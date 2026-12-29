@@ -42,22 +42,40 @@ public final class XmlToObjectExtensions
 	}
 
 	/**
-	 * Creates from the given xml string a java object.
+	 * Creates from the given xml string a java object. Only XStream's own standard types are built,
+	 * the types of an application are given to {@link #toObject(String, Class...)}
 	 *
 	 * @param <T>
 	 *            the generic type of the return type
 	 * @param xmlString
 	 *            the xml as string object
-	 * @return the xml string
+	 * @return the created object from the given xml string
 	 */
 	public static <T> T toObject(final String xmlString)
 	{
-		return toObject(null, xmlString);
+		return toObject(XStreamFactory.newXStream(), xmlString);
+	}
+
+	/**
+	 * Creates from the given xml string a java object of the given types
+	 *
+	 * @param <T>
+	 *            the generic type of the return type
+	 * @param xmlString
+	 *            the xml as string object
+	 * @param allowedTypes
+	 *            the types that may be built besides XStream's own standard types
+	 * @return the created object from the given xml string
+	 */
+	public static <T> T toObject(final String xmlString, final Class<?>... allowedTypes)
+	{
+		return toObject(XStreamFactory.newXStream(allowedTypes), xmlString);
 	}
 
 	/**
 	 * Creates from the given xml string an Object. The given map hold the aliases. For more
-	 * information with aliasing see documation of xstream.
+	 * information with aliasing see documation of xstream. Only XStream's own standard types are
+	 * built, the types of an application are given to {@link #toObject(String, Map, Class...)}
 	 *
 	 * @param <T>
 	 *            the generic type of the return type
@@ -69,7 +87,27 @@ public final class XmlToObjectExtensions
 	 */
 	public static <T> T toObject(final String xmlString, final Map<String, Class<?>> aliases)
 	{
-		return toObject(null, xmlString, aliases);
+		return toObject(XStreamFactory.newXStream(), xmlString, aliases);
+	}
+
+	/**
+	 * Creates from the given xml string a java object of the given types. The given map hold the
+	 * aliases. For more information with aliasing see documentation of xstream.
+	 *
+	 * @param <T>
+	 *            the generic type of the return type
+	 * @param xmlString
+	 *            the xml as string object
+	 * @param aliases
+	 *            the aliases. An alias is a name for a type and allows no type
+	 * @param allowedTypes
+	 *            the types that may be built besides XStream's own standard types
+	 * @return the created object from the given xml string
+	 */
+	public static <T> T toObject(final String xmlString, final Map<String, Class<?>> aliases,
+		final Class<?>... allowedTypes)
+	{
+		return toObject(XStreamFactory.newXStream(allowedTypes), xmlString, aliases);
 	}
 
 	/**
@@ -78,7 +116,7 @@ public final class XmlToObjectExtensions
 	 * @param <T>
 	 *            the generic type of the return type
 	 * @param xstream
-	 *            the xstream object.
+	 *            the xstream object. Its caller decides which types it may build
 	 * @param xmlString
 	 *            the xml as string object
 	 * @return the object
@@ -95,7 +133,7 @@ public final class XmlToObjectExtensions
 	 * @param <T>
 	 *            the generic type of the return type
 	 * @param xstream
-	 *            the xstream object.
+	 *            the xstream object. Its caller decides which types it may build
 	 * @param xmlString
 	 *            the xml
 	 * @param aliases

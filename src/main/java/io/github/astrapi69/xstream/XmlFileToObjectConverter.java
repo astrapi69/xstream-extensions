@@ -35,11 +35,26 @@ import java.io.File;
 public class XmlFileToObjectConverter implements XmlFileToGenericObject
 {
 
+	private final Class<?>[] allowedTypes;
+
 	/**
-	 * Instantiates a new {@link XmlFileToObjectConverter} object
+	 * Instantiates a new {@link XmlFileToObjectConverter} object that builds XStream's own standard
+	 * types and no other type
 	 */
 	public XmlFileToObjectConverter()
 	{
+		this(new Class<?>[0]);
+	}
+
+	/**
+	 * Instantiates a new {@link XmlFileToObjectConverter} object that builds the given types
+	 *
+	 * @param allowedTypes
+	 *            the types that may be built besides XStream's own standard types
+	 */
+	public XmlFileToObjectConverter(final @NonNull Class<?>... allowedTypes)
+	{
+		this.allowedTypes = allowedTypes.clone();
 	}
 
 	/**
@@ -48,6 +63,6 @@ public class XmlFileToObjectConverter implements XmlFileToGenericObject
 	@Override
 	public <T> T toObject(final @NonNull File xmlFile)
 	{
-		return XmlFileToObjectExtensions.toObject(xmlFile);
+		return XmlFileToObjectExtensions.toObject(xmlFile, allowedTypes);
 	}
 }

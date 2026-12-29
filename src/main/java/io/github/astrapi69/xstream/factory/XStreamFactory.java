@@ -29,6 +29,7 @@ import com.thoughtworks.xstream.io.HierarchicalStreamDriver;
 import com.thoughtworks.xstream.security.WildcardTypePermission;
 
 import java.util.Map;
+import java.util.Objects;
 
 /**
  * The factory class {@link XStreamFactory} for creating {@link XStream} objects for serializing
@@ -41,13 +42,15 @@ public final class XStreamFactory
 	}
 
 	/**
-	 * Initialize the given {@link XStream} object with the given aliases
+	 * Adds the given aliases to the given {@link XStream} object, and nothing else: the types it
+	 * may build stay the ones its caller allowed. An alias is a name for a type and allows no type
 	 *
 	 * @param xstream
-	 *            the {@link XStream} object
+	 *            the {@link XStream} object, or null for a new one that may build XStream's own
+	 *            standard types
 	 * @param aliases
-	 *            the aliases
-	 * @return the initialized {@link XStream} object
+	 *            the aliases, or null for none
+	 * @return the given {@link XStream} object, or the new one if null was given
 	 */
 	public static XStream initializeXStream(XStream xstream, Map<String, Class<?>> aliases)
 	{
@@ -62,18 +65,35 @@ public final class XStreamFactory
 				xstream.alias(alias.getKey(), alias.getValue());
 			}
 		}
-		xstream.allowTypesByWildcard(new String[] { "io.github.astrapi69.**" });
 		return xstream;
 	}
 
 	/**
-	 * Factory method for create a new {@link XStream} object
+	 * Factory method for create a new {@link XStream} object that may build XStream's own standard
+	 * types and no other type
 	 *
 	 * @return the new {@link XStream} object
 	 */
 	public static XStream newXStream()
 	{
 		return new XStream();
+	}
+
+	/**
+	 * Factory method for create a new {@link XStream} object that may build XStream's own standard
+	 * types and the given types
+	 *
+	 * @param allowedTypes
+	 *            the types the {@link XStream} object may build besides the standard types. A
+	 *            subtype of a given type is a type of its own and is given as well
+	 * @return the new {@link XStream} object
+	 */
+	public static XStream newXStream(final Class<?>... allowedTypes)
+	{
+		Objects.requireNonNull(allowedTypes, "allowedTypes");
+		final XStream xstream = newXStream();
+		xstream.allowTypes(allowedTypes);
+		return xstream;
 	}
 
 	/**
@@ -90,16 +110,17 @@ public final class XStreamFactory
 	}
 
 	/**
-	 * Factory method for create a new {@link XStream} object
+	 * Adds the given aliases and the given wildcards to the given {@link XStream} object
 	 *
 	 * @param xstream
 	 *            the {@link XStream} object
 	 * @param aliases
-	 *            the aliases map
+	 *            the aliases, or null for none
 	 * @param allowTypesByWildcard
-	 *            the allowed types by wildcard
+	 *            the names of the types the {@link XStream} object may build besides the ones it
+	 *            allows already, with wildcards. Without any, no type is allowed in addition
 	 *
-	 * @return the initialized {@link XStream} object
+	 * @return the given {@link XStream} object
 	 */
 	public static XStream newXStream(XStream xstream, Map<String, Class<?>> aliases,
 		String... allowTypesByWildcard)

@@ -8,6 +8,13 @@ BREAKING CHANGES:
 
 - JDK 25 is the minimum now: the library is compiled, tested and released on it; 1.1 ran on JDK 11 and later. XStream needs
   `java.util` opened for some of the JDK's collections there, see "Running on JDK 25" in the README (#15)
+- whoever reads an xml names the types it holds, the types of this library's own group included:
+  `XmlToObjectExtensions.toObject(xml, Employee.class)`, and the same for a file, for json, for the two converters and for
+  `XStreamFactory.newXStream(Employee.class)`; on an `XStream` of its own a caller allows them with `allowTypes`. A type
+  nobody named, other than XStream's own standard types, ends the read with a `ForbiddenClassException`, see "Reading: name
+  the types" in the README. A call with a literal `null` for the aliases drops the `null`, since it is ambiguous now:
+  `toObject(xml, null)`, `toObject(file, null)` and `toJson(xml, null)`, and so are `newXStream(null)` and
+  `newXStream(null, null)`
 
 ADDED:
 

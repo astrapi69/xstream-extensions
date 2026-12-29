@@ -67,7 +67,8 @@ public class ObjectToXmlFileConverterTest
 		xmlFile = PathFinder.getRelativePath(PathFinder.getSrcTestResourcesDir(), "employee.xml");
 		converter.toXml(employee, xmlFile);
 
-		actual = XmlFileToObjectExtensions.toObject(xmlFile);
+		actual = XmlFileToObjectExtensions.toObject(xmlFile,
+			io.github.astrapi69.test.object.Employee.class);
 		assertNotNull(actual);
 		expected = employee;
 		assertEquals(actual, expected);

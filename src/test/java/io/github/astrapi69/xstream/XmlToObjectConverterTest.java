@@ -43,7 +43,8 @@ class XmlToObjectConverterTest
 		ObjectToXmlConverter converter = new ObjectToXmlConverter();
 		String xml = converter.toXml(expected);
 
-		XmlToObjectConverter xmlToObjectConverter = new XmlToObjectConverter();
+		XmlToObjectConverter xmlToObjectConverter = new XmlToObjectConverter(Club.class,
+			Person.class);
 		actual = xmlToObjectConverter.toObject(xml);
 		assertEquals(expected, actual);
 	}
@@ -58,7 +59,8 @@ class XmlToObjectConverterTest
 		ObjectToXmlConverter converter = new ObjectToXmlConverter();
 		String xml = converter.toXml(expected);
 
-		XmlToObjectConverter xmlToObjectConverter = new XmlToObjectConverter();
+		XmlToObjectConverter xmlToObjectConverter = new XmlToObjectConverter(Company.class,
+			Employee.class);
 		actual = xmlToObjectConverter.toObject(xml);
 		assertEquals(expected, actual);
 	}
@@ -77,6 +79,21 @@ class XmlToObjectConverterTest
 		expected = "xmlString is marked non-null but is null";
 		actual = nullPointerException.getMessage();
 		assertEquals(expected, actual);
+	}
+
+	/**
+	 * Test method for {@link XmlToObjectConverter#XmlToObjectConverter(Class...)}
+	 */
+	@Test
+	public void theTypesStayTheOnesOfTheConstructor()
+	{
+		Class<?>[] allowedTypes = { Club.class, Person.class };
+		XmlToObjectConverter converter = new XmlToObjectConverter(allowedTypes);
+		Club club = TestDataFactory.newClub();
+
+		allowedTypes[0] = Company.class;
+
+		assertEquals(club, converter.toObject(new ObjectToXmlConverter().toXml(club)));
 	}
 
 	/**

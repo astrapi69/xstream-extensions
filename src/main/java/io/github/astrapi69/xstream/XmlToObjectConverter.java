@@ -33,11 +33,26 @@ import lombok.NonNull;
 public class XmlToObjectConverter implements XmlToGenericObject
 {
 
+	private final Class<?>[] allowedTypes;
+
 	/**
-	 * Instantiates a new {@link XmlToObjectConverter} object
+	 * Instantiates a new {@link XmlToObjectConverter} object that builds XStream's own standard
+	 * types and no other type
 	 */
 	public XmlToObjectConverter()
 	{
+		this(new Class<?>[0]);
+	}
+
+	/**
+	 * Instantiates a new {@link XmlToObjectConverter} object that builds the given types
+	 *
+	 * @param allowedTypes
+	 *            the types that may be built besides XStream's own standard types
+	 */
+	public XmlToObjectConverter(final @NonNull Class<?>... allowedTypes)
+	{
+		this.allowedTypes = allowedTypes.clone();
 	}
 
 	/**
@@ -46,6 +61,6 @@ public class XmlToObjectConverter implements XmlToGenericObject
 	@Override
 	public <T> T toObject(final @NonNull String xmlString)
 	{
-		return XmlToObjectExtensions.toObject(xmlString);
+		return XmlToObjectExtensions.toObject(xmlString, allowedTypes);
 	}
 }

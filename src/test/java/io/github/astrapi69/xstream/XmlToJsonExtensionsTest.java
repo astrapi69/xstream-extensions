@@ -42,7 +42,7 @@ public class XmlToJsonExtensionsTest
 {
 
 	/**
-	 * Test method for {@link XmlToJsonExtensions#toJson(String)}
+	 * Test method for {@link XmlToJsonExtensions#toJson(String, Class...)}
 	 */
 	@Test
 	public void testToJsonString()
@@ -60,21 +60,21 @@ public class XmlToJsonExtensionsTest
 		employee.setPerson(person);
 		employee.setId("23");
 		xmlResult = ObjectToXmlExtensions.toXml(employee);
-		actual = XmlToJsonExtensions.toJson(xmlResult);
+		actual = XmlToJsonExtensions.toJson(xmlResult, Employee.class);
 		expected = "{\"io.github.astrapi69.test.object.Employee\":{\"id\":23,\"person\":{\"about\":\"\",\"gender\":\"FEMALE\",\"married\":false,\"name\":\"Anna\",\"nickname\":\"\"}}}";
 		assertEquals(expected, actual);
 
 		employee = Employee.builder().person(Person.builder().gender(Gender.FEMALE).name("Anna")
 			.married(true).about("Ha ha ha...").nickname("beast").build()).id("23").build();
 		xmlResult = ObjectToXmlExtensions.toXml(employee);
-		actual = XmlToJsonExtensions.toJson(xmlResult);
+		actual = XmlToJsonExtensions.toJson(xmlResult, Employee.class);
 		expected = "{\"io.github.astrapi69.test.object.Employee\":{\"id\":23,\"person\":{\"about\":\"Ha ha ha...\",\"gender\":\"FEMALE\",\"married\":true,\"name\":\"Anna\",\"nickname\":\"beast\"},\"subOrdinates\":[{\"@class\":\"empty-set\"}]}}";
 
 		assertEquals(expected, actual);
 	}
 
 	/**
-	 * Test method for {@link XmlToJsonExtensions#toJson(String, Map)}
+	 * Test method for {@link XmlToJsonExtensions#toJson(String, Map, Class...)}
 	 */
 	@Test
 	public void testToJsonStringMapOfStringClass()
@@ -97,7 +97,7 @@ public class XmlToJsonExtensionsTest
 		aliases = MapFactory.newHashMap();
 		aliases.put("employee", Employee.class);
 
-		actual = XmlToJsonExtensions.toJson(xmlResult, aliases);
+		actual = XmlToJsonExtensions.toJson(xmlResult, aliases, Employee.class);
 		expected = "{\"employee\":{\"id\":23,\"person\":{\"about\":\"\",\"gender\":\"FEMALE\",\"married\":false,\"name\":\"Anna\",\"nickname\":\"\"}}}";
 		assertEquals(expected, actual);
 
@@ -106,7 +106,7 @@ public class XmlToJsonExtensionsTest
 			.married(true).about("Ha ha ha...").nickname("beast").build()).id("23").build();
 		xmlResult = ObjectToXmlExtensions.toXml(employee);
 
-		actual = XmlToJsonExtensions.toJson(xmlResult, aliases);
+		actual = XmlToJsonExtensions.toJson(xmlResult, aliases, Employee.class);
 		expected = "{\"employee\":{\"id\":23,\"person\":{\"about\":\"Ha ha ha...\",\"gender\":\"FEMALE\",\"married\":true,\"name\":\"Anna\",\"nickname\":\"beast\"},\"subOrdinates\":[{\"@class\":\"empty-set\"}]}}";
 		assertEquals(expected, actual);
 	}

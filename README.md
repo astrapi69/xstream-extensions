@@ -86,6 +86,27 @@ Than you can add the dependency to your dependencies:
             ...
         </dependencies>
 
+## Reading: name the types
+
+Since 2.0 whoever reads an xml names the types it may hold. The standard types of XStream need no name: texts, numbers,
+dates, lists and maps, and whatever is an enum, an array, a collection, a map, a number or a throwable, your own included.
+
+```java
+Employee employee = XmlToObjectExtensions.toObject(xml, Employee.class);
+Employee fromFile = XmlFileToObjectExtensions.toObject(xmlFile, Employee.class);
+Employee withAlias = XmlToObjectExtensions.toObject(xml, Map.of("employee", Employee.class), Employee.class);
+String json = XmlToJsonExtensions.toJson(xml, Employee.class);
+```
+
+- A type is named when the xml names it: the root, the entries of a list or a map, and a `class` attribute. The type of a
+  field that is declared as exactly this type needs no name.
+- Any other type that is not named ends the read with a `ForbiddenClassException`, whose message is the name of the type.
+- An alias is a name for a type and allows no type.
+- On an `XStream` of your own you allow the types yourself, with `allowTypes`. `XStreamFactory.newXStream(Employee.class)`
+  makes one that builds the given types besides the standard types; for fewer than the standard types, start from
+  `NoTypePermission.NONE`, as XStream's documentation describes.
+- Writing needs no list.
+
 ## Running on JDK 25
 
 xstream-extensions 2.0 needs JDK 25 or later; 1.1 ran on JDK 11 and later.
