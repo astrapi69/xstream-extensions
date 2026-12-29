@@ -20,7 +20,6 @@ ADDED:
   configure. Signing follows the key: in CI from `GPG_PRIVATE_KEY`, with `GPG_KEY_ID` naming the
   signing subkey, and a release without a key is refused (#2)
 - new libs.versions.toml file for new automatic catalog versions update
-- new test dependency mockito-core
 
 FIXED:
 
@@ -51,16 +50,16 @@ CHANGED:
   checks the license header as well
 - update of dependency xml-api to new minor version 1.4
 - update of dependency xstream to new patch version 1.4.21, which fixes CVE-2024-47072; release 1.1 shipped with 1.4.19 (#4)
-- update of test dependency test-object to new minor version 7.2
-- update of dependency file-worker to new minor version 11.6
-- update of dependency jettison to new patch version 1.5.7; release 1.1 shipped with 1.5.1, which has four advisories
+- update of test dependency test-object to new major version 9.1
+- update of dependency jettison to new patch version 1.5.8; release 1.1 shipped with 1.5.1, which has four advisories
   of high severity, all fixed in 1.5.4 (#15)
-- update of test dependency silly-collection to new major version 21
-- update of test dependency junit-jupiter-api to new minor version 5.11.0-M2
+- update of test dependency silly-collection to new major version 30.0
+- update of test dependency junit-jupiter to new major version 6.1.3
 - update of test dependency 'com.github.meanbeanlib:meanbean' to new version 3.0.0-M9
 
 REMOVED:
 
+- the test dependency silly-bean, which no test uses
 - the gradle plugins com.github.hierynomus.license, which does not run on Gradle 9, and org.ajoberstar.grgit
 
 Version 1.1

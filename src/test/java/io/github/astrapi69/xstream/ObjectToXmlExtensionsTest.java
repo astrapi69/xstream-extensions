@@ -32,7 +32,7 @@ import io.github.astrapi69.test.object.Person;
 import io.github.astrapi69.test.object.auth.AccessRight;
 import io.github.astrapi69.test.object.auth.Role;
 import io.github.astrapi69.test.object.auth.Roles;
-import io.github.astrapi69.test.object.enumtype.Gender;
+import io.github.astrapi69.test.object.enumeration.Gender;
 import org.junit.jupiter.api.Test;
 import org.meanbean.test.BeanTester;
 
