@@ -17,12 +17,13 @@ ADDED:
 
 CHANGED:
 
-- update gradle to new version 8.8
+- update gradle to new version 9.9.4
 - update of dependency lombok to new patch version 1.18.32
-- update of gradle plugin dependency io.freefair.gradle:lombok-plugin to new minor version 8.6
-- update of gradle plugin dependency com.github.ben-manes.versions.gradle.plugin to new minor version 0.51.0
-- update of gradle plugin dependency org.ajoberstar.grgit:grgit-gradle to new minor version 5.2.2
-- update of gradle plugin dependency com.diffplug.spotless:spotless-plugin-gradle to new beta version 7.0.0.BETA1
+- update of gradle plugin dependency io.freefair.gradle:lombok-plugin to new major version 9.8.3
+- update of gradle plugin dependency com.github.ben-manes.versions.gradle.plugin to new minor version 0.67.0, under its
+  new id io.github.ben-manes.versions
+- update of gradle plugin dependency com.diffplug.spotless:spotless-plugin-gradle to new major version 8.12.0, which
+  checks the license header as well
 - update of dependency xml-api to new minor version 1.4
 - update of dependency xstream to new patch version 1.4.21, which fixes CVE-2024-47072; release 1.1 shipped with 1.4.19 (#4)
 - update of test dependency test-object to new minor version 7.2
@@ -32,6 +33,10 @@ CHANGED:
 - update of test dependency silly-collection to new major version 21
 - update of test dependency junit-jupiter-api to new minor version 5.11.0-M2
 - update of test dependency 'com.github.meanbeanlib:meanbean' to new version 3.0.0-M9
+
+REMOVED:
+
+- the gradle plugins com.github.hierynomus.license, which does not run on Gradle 9, and org.ajoberstar.grgit
 
 Version 1.1
 -------------
