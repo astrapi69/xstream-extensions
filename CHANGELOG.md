@@ -1,8 +1,13 @@
 ## Change log
 ----------------------
 
-Version 1.2-SNAPSHOT
+Version 2.0-SNAPSHOT
 -------------
+
+BREAKING CHANGES:
+
+- JDK 25 is the minimum now: the library is compiled, tested and released on it; 1.1 ran on JDK 11 and later. XStream needs
+  `java.util` opened for some of the JDK's collections there, see "Running on JDK 25" in the README (#15)
 
 ADDED:
 
@@ -18,7 +23,7 @@ ADDED:
 CHANGED:
 
 - update gradle to new version 9.9.4
-- update of dependency lombok to new patch version 1.18.32
+- update of dependency lombok to new patch version 1.18.48
 - update of gradle plugin dependency io.freefair.gradle:lombok-plugin to new major version 9.8.3
 - update of gradle plugin dependency com.github.ben-manes.versions.gradle.plugin to new minor version 0.67.0, under its
   new id io.github.ben-manes.versions
