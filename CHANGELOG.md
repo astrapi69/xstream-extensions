@@ -1,7 +1,7 @@
 ## Change log
 ----------------------
 
-Version 2.0-SNAPSHOT
+Version 2.0
 -------------
 
 BREAKING CHANGES:
