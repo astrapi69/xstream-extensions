@@ -6,6 +6,27 @@ test {
     jvmArgs "--add-opens", "java.base/java.util=ALL-UNNAMED"
 }
 
+testing {
+    suites {
+        // An application that declares this library and nothing else: "project()" gives the suite the
+        // compile class path the published POM gives a consumer, so a type of the public API that comes
+        // from a dependency declared as implementation does not compile here (#6)
+        consumerTest(JvmTestSuite) {
+            useJUnitJupiter(libs.versions.junit.jupiter.version.get())
+            dependencies {
+                implementation project()
+            }
+            targets.configureEach {
+                testTask.configure {
+                    shouldRunAfter test
+                }
+            }
+        }
+    }
+}
+
+check.dependsOn testing.suites.consumerTest
+
 jacoco {
     toolVersion = '0.8.16'
 }
