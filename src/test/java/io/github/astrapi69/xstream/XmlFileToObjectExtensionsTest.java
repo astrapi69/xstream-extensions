@@ -28,7 +28,7 @@ import com.thoughtworks.xstream.XStream;
 import io.github.astrapi69.file.search.PathFinder;
 import io.github.astrapi69.test.object.Employee;
 import io.github.astrapi69.test.object.Person;
-import io.github.astrapi69.test.object.enumtype.Gender;
+import io.github.astrapi69.test.object.enumeration.Gender;
 import io.github.astrapi69.xstream.factory.XStreamFactory;
 import org.junit.jupiter.api.Test;
 import org.meanbean.test.BeanTester;

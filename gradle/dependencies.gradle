@@ -7,7 +7,6 @@ dependencies {
     implementation libs.file.worker
     implementation libs.throwable
     testImplementation libs.silly.collection
-    testImplementation libs.silly.bean
     // Note: use of bundles...
     testImplementation libs.bundles.unit.testing
     testRuntimeOnly libs.junit.platform.launcher
