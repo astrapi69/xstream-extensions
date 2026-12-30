@@ -17,7 +17,7 @@ BREAKING CHANGES:
   nobody named, other than XStream's own standard types, ends the read with a `ForbiddenClassException`, see "Reading: name
   the types" in the README. A call with a literal `null` for the aliases drops the `null`, since it is ambiguous now:
   `toObject(xml, null)`, `toObject(file, null)` and `toJson(xml, null)`, and so are `newXStream(null)` and
-  `newXStream(null, null)`
+  `newXStream(null, null)` (GHSA-qfmc-f2mw-fppv)
 
 ADDED:
 
